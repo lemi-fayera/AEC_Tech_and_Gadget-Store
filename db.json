@@ -1,0 +1,100 @@
+{
+  "products": [
+    {
+      "id": "1",
+      "name": "MacBook Air 13 M3",
+      "brand": "Apple",
+      "category": "Laptops",
+      "price": 1099,
+      "description": "Lightweight everyday laptop powered by the Apple M3 chip with silent fanless cooling and all-day battery life.",
+      "specifications": {
+        "processor": "Apple M3 (8-Core CPU)",
+        "memory": "16GB Unified",
+        "storage": "512GB SSD",
+        "display": "13.6-inch Liquid Retina"
+      },
+      "image": "https://placehold.co/400x300?text=MacBook+Air+M3",
+      "inStock": true
+    },
+    {
+      "id": "2",
+      "name": "Galaxy S24 Ultra",
+      "brand": "Samsung",
+      "category": "Smartphones",
+      "price": 1199,
+      "description": "Flagship Android smartphone featuring a titanium frame, built-in S Pen, and pro-grade quad camera array.",
+      "specifications": {
+        "processor": "Snapdragon 8 Gen 3",
+        "memory": "12GB RAM",
+        "storage": "256GB UFS 4.0",
+        "display": "6.8-inch Dynamic AMOLED 2X"
+      },
+      "image": "https://placehold.co/400x300?text=Galaxy+S24+Ultra",
+      "inStock": true
+    },
+    {
+      "id": "3",
+      "name": "WH-1000XM5 Wireless Headphones",
+      "brand": "Sony",
+      "category": "Audio",
+      "price": 349,
+      "description": "Over-ear wireless headphones with industry-leading active noise cancellation and multipoint Bluetooth connectivity.",
+      "specifications": {
+        "connectivity": "Bluetooth 5.2 / 3.5mm",
+        "batteryLife": "30 Hours (ANC On)",
+        "drivers": "30mm Carbon Fiber",
+        "weight": "250g"
+      },
+      "image": "https://placehold.co/400x300?text=Sony+WH-1000XM5",
+      "inStock": true
+    },
+    {
+      "id": "4",
+      "name": "MX Master 3S Wireless Mouse",
+      "brand": "Logitech",
+      "category": "Accessories",
+      "price": 99,
+      "description": "Ergonomic productivity mouse with MagSpeed electromagnetic scroll wheel, quiet clicks, and multi-device pairing.",
+      "specifications": {
+        "sensor": "8000 DPI Darkfield",
+        "connectivity": "Bluetooth / Logi Bolt USB",
+        "batteryLife": "Up to 70 Days (USB-C)",
+        "buttons": "7 Programmable Buttons"
+      },
+      "image": "https://placehold.co/400x300?text=MX+Master+3S",
+      "inStock": false
+    },
+    {
+      "id": "5",
+      "name": "Watch Series 10",
+      "brand": "Apple",
+      "category": "Wearables",
+      "price": 399,
+      "description": "Thin and durable smartwatch with wide-angle OLED display, fitness tracking, and fast USB-C charging.",
+      "specifications": {
+        "caseSize": "46mm Aluminum",
+        "display": "Wide-Angle Always-On OLED",
+        "waterResistance": "50m Swimproof",
+        "batteryLife": "Up to 18 Hours"
+      },
+      "image": "https://placehold.co/400x300?text=Apple+Watch+S10",
+      "inStock": true
+    },
+    {
+      "id": "6",
+      "name": "ThinkPad X1 Carbon Gen 12",
+      "brand": "Lenovo",
+      "category": "Laptops",
+      "price": 1499,
+      "description": "Ultralight business laptop built with carbon fiber weave, precision keyboard, and enterprise-grade security.",
+      "specifications": {
+        "processor": "Intel Core Ultra 7",
+        "memory": "16GB LPDDR5x",
+        "storage": "1TB PCIe Gen 4 SSD",
+        "display": "14-inch 2.8K OLED"
+      },
+      "image": "https://placehold.co/400x300?text=ThinkPad+X1+Carbon",
+      "inStock": false
+    }
+  ]
+}
