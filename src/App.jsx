@@ -1,20 +1,29 @@
 import { Link, Route, Routes, useParams } from 'react-router-dom';
+import MainLayout from './layouts/MainLayout.jsx';
 
-function StarterView({ title, subtitle }) {
+/*
+ * Temporary route placeholders until Duguma and Abinet merge their pages:
+ * - Replace "/" element with <HomePage /> (Duguma)
+ * - Replace "/item/:id" element with <ProductDetailsPage /> (Abinet)
+ * - Replace "/add" element with <AddProductPage /> (Abinet)
+ * - Replace "*" element with <NotFoundPage /> (Duguma)
+ */
+function RoutePlaceholder({ title, description, owner }) {
   return (
     <div className="card shadow-sm">
       <div className="card-body">
-        <h2 className="h4 mb-2">{title}</h2>
-        <p className="text-muted mb-3">{subtitle}</p>
+        <span className="badge text-bg-secondary mb-2">Pending Integration: {owner}</span>
+        <h1 className="h4 mb-2">{title}</h1>
+        <p className="text-muted mb-3">{description}</p>
         <div className="d-flex flex-wrap gap-2">
           <Link to="/" className="btn btn-outline-primary btn-sm">
-            Product Listing (/)
+            Catalog (/)
           </Link>
           <Link to="/item/1" className="btn btn-outline-secondary btn-sm">
-            Sample Details (/item/1)
+            Sample Item (/item/1)
           </Link>
           <Link to="/add" className="btn btn-primary btn-sm">
-            Add Product (/add)
+            Add Gadget (/add)
           </Link>
         </div>
       </div>
@@ -22,68 +31,54 @@ function StarterView({ title, subtitle }) {
   );
 }
 
-function SampleDetailsRoute() {
+function ItemRoutePlaceholder() {
   const { id } = useParams();
   return (
-    <StarterView
+    <RoutePlaceholder
       title={`Product Details Route (/item/${id})`}
-      subtitle="Routing placeholder ready for ProductDetailsPage.jsx (Abinet)."
+      description="Route parameter captured via useParams(). Will render Abinet's ProductDetailsPage."
+      owner="Abinet Tsegaye"
     />
   );
 }
 
 function App() {
   return (
-    <div className="min-vh-100 d-flex flex-column bg-light">
-      <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
-        <div className="container">
-          <Link className="navbar-brand fw-semibold" to="/">
-            Tech &amp; Gadget Store
-          </Link>
-          <div className="navbar-nav ms-auto flex-row gap-3">
-            <Link className="nav-link" to="/">
-              Catalog
-            </Link>
-            <Link className="nav-link" to="/add">
-              Add Gadget
-            </Link>
-          </div>
-        </div>
-      </nav>
-
-      <main className="container py-4 flex-grow-1">
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <StarterView
-                title="Tech & Gadget Store — Initialization Ready"
-                subtitle="Routing foundation is active. Replace these starter placeholders as MainLayout, productService, and feature pages are built."
-              />
-            }
-          />
-          <Route path="/item/:id" element={<SampleDetailsRoute />} />
-          <Route
-            path="/add"
-            element={
-              <StarterView
-                title="Add Product Route (/add)"
-                subtitle="Routing placeholder ready for AddProductPage.jsx (Abinet)."
-              />
-            }
-          />
-          <Route
-            path="*"
-            element={
-              <StarterView
-                title="404 — Page Not Found"
-                subtitle="Unknown route caught by '*' fallback. Ready for NotFoundPage.jsx (Duguma)."
-              />
-            }
-          />
-        </Routes>
-      </main>
-    </div>
+    <Routes>
+      <Route element={<MainLayout />}>
+        <Route
+          path="/"
+          element={
+            <RoutePlaceholder
+              title="Product Catalog (/)"
+              description="MainLayout, Navbar, Footer, productService.js, and formatters.js are ready. Will render Duguma's HomePage."
+              owner="Duguma Firomsa"
+            />
+          }
+        />
+        <Route path="/item/:id" element={<ItemRoutePlaceholder />} />
+        <Route
+          path="/add"
+          element={
+            <RoutePlaceholder
+              title="Add New Gadget (/add)"
+              description="Will render Abinet's AddProductPage with ProductForm."
+              owner="Abinet Tsegaye"
+            />
+          }
+        />
+        <Route
+          path="*"
+          element={
+            <RoutePlaceholder
+              title="404 — Page Not Found (*)"
+              description="Catch-all route active. Will render Duguma's NotFoundPage."
+              owner="Duguma Firomsa"
+            />
+          }
+        />
+      </Route>
+    </Routes>
   );
 }
 
